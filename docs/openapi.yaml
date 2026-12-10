@@ -1,0 +1,146 @@
+openapi: 3.1.1
+info:
+  title: Safety Gold API
+  version: 1.0.0
+  description: |
+    Versioned JSON API for the Safety Gold storefront and its separate admin
+    frontend. This initial contract documents the currently implemented
+    authenticated user endpoint and shared request preferences. Additional
+    operations will be documented alongside their implementation.
+servers:
+  - url: /api/v1
+    description: Current application host
+tags:
+  - name: Account
+    description: Authenticated customer account operations
+paths:
+  /user:
+    get:
+      operationId: getAuthenticatedUser
+      summary: Get the authenticated user
+      description: Returns the account associated with the supplied Sanctum bearer token.
+      tags:
+        - Account
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: The authenticated user.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: The bearer token is missing, invalid, or expired.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: A locale or currency preference is not supported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Sanctum personal access token. Send the token in the Authorization header.
+  parameters:
+    Locale:
+      name: locale
+      in: query
+      required: false
+      description: Response content locale. Defaults to `en`.
+      schema:
+        type: string
+        enum:
+          - en
+          - ar
+        default: en
+    Currency:
+      name: currency
+      in: query
+      required: false
+      description: Requested display and pricing currency. Defaults to `EGP`.
+      schema:
+        type: string
+        enum:
+          - EGP
+          - USD
+        default: EGP
+  schemas:
+    User:
+      type: object
+      required:
+        - id
+        - name
+        - email
+      properties:
+        id:
+          type: integer
+          format: int64
+          examples:
+            - 42
+        name:
+          type: string
+          examples:
+            - Example Customer
+        email:
+          type: string
+          format: email
+          examples:
+            - customer@example.com
+        email_verified_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        created_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        updated_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          examples:
+            - Unauthenticated.
+    ValidationErrorResponse:
+      type: object
+      required:
+        - message
+        - errors
+      properties:
+        message:
+          type: string
+          examples:
+            - The selected locale is invalid.
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          examples:
+            - locale:
+                - The selected locale is invalid.

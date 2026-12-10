@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\ProductOptionValueFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+#[Fillable(['product_option_id', 'value', 'sort_order'])]
+class ProductOptionValue extends Model
+{
+    /** @use HasFactory<ProductOptionValueFactory> */
+    use HasFactory;
+
+    /**
+     * @return BelongsTo<ProductOption, $this>
+     */
+    public function option(): BelongsTo
+    {
+        return $this->belongsTo(ProductOption::class, 'product_option_id');
+    }
+
+    /**
+     * @return BelongsToMany<ProductVariant, $this>
+     */
+    public function variants(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            ProductVariant::class,
+            'product_variant_option_values',
+        )->withPivot('product_option_id');
+    }
+}
