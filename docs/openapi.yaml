@@ -4,16 +4,600 @@ info:
   version: 1.0.0
   description: |
     Versioned JSON API for the Safety Gold storefront and its separate admin
-    frontend. This initial contract documents the currently implemented
-    authenticated user endpoint and shared request preferences. Additional
-    operations will be documented alongside their implementation.
+    frontend. Customer authentication uses revocable Laravel Sanctum bearer
+    tokens. Tokens expire after the configured API token lifetime and must be
+    renewed by signing in again.
 servers:
   - url: /api/v1
     description: Current application host
 tags:
+  - name: Authentication
+    description: Customer registration, sign-in, and token revocation
   - name: Account
-    description: Authenticated customer account operations
+    description: Authenticated account operations
+  - name: Catalog
+    description: Public storefront catalog resources
+  - name: Cart
+    description: Authenticated customer cart operations
+  - name: Addresses
+    description: Authenticated customer shipping addresses
+  - name: Orders
+    description: Checkout and authenticated customer order history
+  - name: Wishlist
+    description: Authenticated customer wishlist operations
+  - name: Reviews
+    description: Public and authenticated product reviews
+  - name: Admin
+    description: Administrative catalog, customer, and order operations
 paths:
+  /categories:
+    get:
+      operationId: listCategories
+      summary: List active root categories
+      description: Returns localized active root categories with their active nested children.
+      tags:
+        - Catalog
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: Active localized categories.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+        '422':
+          description: A locale or currency preference is not supported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+  /categories/{slug}:
+    get:
+      operationId: getCategory
+      summary: Get a category by localized slug
+      tags:
+        - Catalog
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: The localized category.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Category'
+        '404':
+          description: The category does not exist, is inactive, or has no translation for the locale.
+        '422':
+          description: A locale or currency preference is not supported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+  /categories/{slug}/filters:
+    get:
+      operationId: listCategoryFilters
+      summary: List filter attributes and values for a category
+      description: Includes filter attributes inherited from the category's parent hierarchy.
+      tags:
+        - Catalog
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: Localized filter attributes and values.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+  /products:
+    get:
+      operationId: listProducts
+      summary: List active localized products
+      tags:
+        - Catalog
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: category
+          in: query
+          required: false
+          description: Localized category slug.
+          schema:
+            type: string
+        - name: brand
+          in: query
+          required: false
+          description: Brand slug.
+          schema:
+            type: string
+        - name: filter_values
+          in: query
+          required: false
+          description: One or more selected filter value IDs. Category is required.
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 15
+      responses:
+        '200':
+          description: Paginated active products.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - links
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+                  links:
+                    type: object
+                  meta:
+                    type: object
+        '422':
+          description: Invalid query or locale/currency preference.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+  /products/{slug}:
+    get:
+      operationId: getProduct
+      summary: Get an active product by localized slug
+      tags:
+        - Catalog
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: The localized product with active variants.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Product'
+        '404':
+          description: The product does not exist, is inactive, or has no translation for the locale.
+        '422':
+          description: A locale or currency preference is not supported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+  /cart:
+    get:
+      operationId: getCart
+      summary: Get the authenticated customer's cart
+      tags:
+        - Cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: The customer's cart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+    delete:
+      operationId: clearCart
+      summary: Remove every item from the authenticated customer's cart
+      tags:
+        - Cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: Cart cleared.
+  /cart/items:
+    post:
+      operationId: addCartItem
+      summary: Add a product variant to the cart
+      tags:
+        - Cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - product_variant_id
+                - quantity
+              properties:
+                product_variant_id:
+                  type: integer
+                quantity:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+      responses:
+        '200':
+          description: Updated cart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '422':
+          description: Invalid variant, quantity, stock, or currency price.
+  /cart/items/{itemId}:
+    put:
+      operationId: updateCartItem
+      summary: Update a cart item quantity
+      tags:
+        - Cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - quantity
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+      responses:
+        '200':
+          description: Updated cart.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '404':
+          description: Cart item does not belong to the customer.
+  /addresses:
+    get:
+      operationId: listAddresses
+      summary: List authenticated customer addresses
+      tags:
+        - Addresses
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Customer addresses.
+    post:
+      operationId: createAddress
+      summary: Create a customer shipping address
+      tags:
+        - Addresses
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressInput'
+      responses:
+        '201':
+          description: Address created.
+  /addresses/{addressId}:
+    put:
+      operationId: updateAddress
+      summary: Update a customer shipping address
+      tags:
+        - Addresses
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: addressId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressInput'
+      responses:
+        '200':
+          description: Address updated.
+        '404':
+          description: Address does not belong to the customer.
+    delete:
+      operationId: deleteAddress
+      summary: Delete a customer shipping address
+      tags:
+        - Addresses
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: addressId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Address deleted.
+        '404':
+          description: Address does not belong to the customer.
+  /checkout:
+    post:
+      operationId: checkoutCart
+      summary: Create an order from the authenticated customer's cart
+      tags:
+        - Orders
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - address_id
+                - payment_method
+              properties:
+                address_id:
+                  type: integer
+                payment_method:
+                  type: string
+                  enum:
+                    - cash_on_delivery
+      responses:
+        '201':
+          description: Order created and cart cleared.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Order'
+        '422':
+          description: Empty cart, unavailable address, invalid stock, or missing currency price.
+  /orders:
+    get:
+      operationId: listOrders
+      summary: List authenticated customer orders
+      tags:
+        - Orders
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated customer orders.
+  /orders/{orderId}:
+    get:
+      operationId: getOrder
+      summary: Get an authenticated customer order
+      tags:
+        - Orders
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Order detail.
+        '404':
+          description: Order does not belong to the customer.
+    delete:
+      operationId: removeCartItem
+      summary: Remove an item from the cart
+      tags:
+        - Cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '200':
+          description: Cart item removed.
+        '404':
+          description: Cart item does not belong to the customer.
+  /auth/register:
+    post:
+      operationId: registerCustomer
+      summary: Register a customer account
+      description: Public registration always creates a customer role; the caller cannot select a role.
+      tags:
+        - Authentication
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: The customer account and a new bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '422':
+          description: The request is invalid or the email is already registered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '429':
+          description: Too many authentication attempts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/login:
+    post:
+      operationId: loginCustomer
+      summary: Sign in and issue a bearer token
+      tags:
+        - Authentication
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: The authenticated account and a new bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '422':
+          description: Invalid credentials or request preferences.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '429':
+          description: Too many authentication attempts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/logout:
+    post:
+      operationId: logoutCurrentToken
+      summary: Revoke the current bearer token
+      description: Revokes only the token used for this request. Other device tokens remain valid.
+      tags:
+        - Authentication
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      responses:
+        '204':
+          description: The current token was revoked.
+        '401':
+          description: The bearer token is missing, invalid, or expired.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The account is inactive and its tokens have been revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: A locale or currency preference is not supported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '429':
+          description: Too many logout attempts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /user:
     get:
       operationId: getAuthenticatedUser
@@ -40,6 +624,12 @@ paths:
                     $ref: '#/components/schemas/User'
         '401':
           description: The bearer token is missing, invalid, or expired.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: The account is inactive and its tokens have been revoked.
           content:
             application/json:
               schema:
@@ -80,12 +670,233 @@ components:
           - USD
         default: EGP
   schemas:
+    AddressInput:
+      type: object
+      required:
+        - label
+        - recipient_name
+        - phone
+        - country
+        - city
+        - district
+        - street
+      properties:
+        label:
+          type: string
+        recipient_name:
+          type: string
+        phone:
+          type: string
+        country:
+          type: string
+        city:
+          type: string
+        district:
+          type: string
+        street:
+          type: string
+        building:
+          type:
+            - string
+            - 'null'
+        postal_code:
+          type:
+            - string
+            - 'null'
+        notes:
+          type:
+            - string
+            - 'null'
+        is_default:
+          type: boolean
+    Order:
+      type: object
+      required:
+        - id
+        - number
+        - status
+        - payment_method
+        - payment_status
+        - currency
+        - subtotal
+        - shipping_total
+        - total
+        - shipping_address
+        - items
+      properties:
+        id:
+          type: integer
+        number:
+          type: string
+        status:
+          type: string
+        payment_method:
+          type: string
+        payment_status:
+          type: string
+        currency:
+          type: string
+        subtotal:
+          type: string
+        shipping_total:
+          type: string
+        total:
+          type: string
+        shipping_address:
+          type: object
+        items:
+          type: array
+          items:
+            type: object
+    Cart:
+      type: object
+      required:
+        - id
+        - currency
+        - item_count
+        - items
+        - total
+      properties:
+        id:
+          type: integer
+        currency:
+          type: string
+          enum:
+            - EGP
+            - USD
+        item_count:
+          type: integer
+        total:
+          type: string
+          example: '1500.00'
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              product_variant_id:
+                type: integer
+              quantity:
+                type: integer
+              sku:
+                type: string
+              name:
+                type:
+                  - string
+                  - 'null'
+              unit_price:
+                type: string
+              line_total:
+                type: string
+              currency:
+                type: string
+    Product:
+      type: object
+      required:
+        - id
+        - name
+        - slug
+        - country_of_origin
+        - category
+        - brand
+        - images
+        - variants
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type:
+            - string
+            - 'null'
+        country_of_origin:
+          type:
+            - string
+            - 'null'
+        category:
+          type:
+            - object
+            - 'null'
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+            slug:
+              type: string
+        brand:
+          type:
+            - object
+            - 'null'
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+            slug:
+              type: string
+            logo_path:
+              type:
+                - string
+                - 'null'
+        images:
+          type: array
+          items:
+            type: object
+        variants:
+          type: array
+          items:
+            type: object
+    Category:
+      type: object
+      required:
+        - id
+        - name
+        - slug
+        - image_path
+        - parent_id
+        - sort_order
+        - children
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type:
+            - string
+            - 'null'
+        image_path:
+          type:
+            - string
+            - 'null'
+        parent_id:
+          type:
+            - integer
+            - 'null'
+        sort_order:
+          type: integer
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
     User:
       type: object
       required:
         - id
         - name
         - email
+        - role
+        - is_active
       properties:
         id:
           type: integer
@@ -101,6 +912,18 @@ components:
           format: email
           examples:
             - customer@example.com
+        role:
+          type: string
+          enum:
+            - customer
+            - admin
+            - owner
+          examples:
+            - customer
+        is_active:
+          type: boolean
+          examples:
+            - true
         email_verified_at:
           type:
             - string
@@ -115,6 +938,68 @@ components:
           type:
             - string
             - 'null'
+          format: date-time
+    RegisterRequest:
+      type: object
+      required:
+        - name
+        - email
+        - password
+        - password_confirmation
+      properties:
+        name:
+          type: string
+          maxLength: 255
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        password:
+          type: string
+          minLength: 8
+          format: password
+        password_confirmation:
+          type: string
+          format: password
+        device_name:
+          type: string
+          maxLength: 100
+          description: Optional name for this token, such as storefront or mobile.
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        password:
+          type: string
+          format: password
+        device_name:
+          type: string
+          maxLength: 100
+          description: Optional name for this token, such as storefront or mobile.
+    TokenResponse:
+      type: object
+      required:
+        - data
+        - token
+        - token_type
+        - expires_at
+      properties:
+        data:
+          $ref: '#/components/schemas/User'
+        token:
+          type: string
+          description: Opaque Sanctum personal access token. Store securely; it is only returned at issuance.
+        token_type:
+          type: string
+          const: Bearer
+        expires_at:
+          type: string
           format: date-time
     ErrorResponse:
       type: object

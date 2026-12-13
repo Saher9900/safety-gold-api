@@ -82,4 +82,14 @@ class Product extends Model
             'product_filter_value_product',
         );
     }
+
+    public function wishlistEntries(): HasMany
+    {
+        return $this->hasMany(Wishlist::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
 }
