@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\AdminController;
+use App\Http\Controllers\Api\V1\Admin\CatalogController;
+use App\Http\Controllers\Api\V1\Admin\CouponController as AdminCouponController;
+use App\Http\Controllers\Api\V1\Admin\DashboardController;
+use App\Http\Controllers\Api\V1\Admin\OrderController;
+use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\AddressController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CheckoutController;
-use App\Http\Controllers\Api\V1\CouponController;
+use App\Http\Controllers\Api\V1\CouponController as PublicCouponController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\ReviewController;
 use App\Http\Controllers\Api\V1\WishlistController;
@@ -42,7 +46,7 @@ Route::prefix('v1')
             ->name('products.show');
         Route::get('/products/{slug}/reviews', [ReviewController::class, 'index'])
             ->name('products.reviews.index');
-        Route::post('/coupons/validate', [CouponController::class, 'validateCoupon'])
+        Route::post('/coupons/validate', [PublicCouponController::class, 'validateCoupon'])
             ->name('coupons.validate');
 
         Route::middleware(['auth:sanctum', EnsureActiveAccount::class])->group(function (): void {
@@ -97,29 +101,41 @@ Route::prefix('v1')
             ->prefix('admin')
             ->name('admin.')
             ->group(function (): void {
-                Route::get('/dashboard', [AdminController::class, 'dashboard'])
+                Route::get('/dashboard', DashboardController::class)
                     ->name('dashboard');
-                Route::get('/orders', [AdminController::class, 'orders'])
+                Route::get('/orders', [OrderController::class, 'index'])
                     ->name('orders.index');
-                Route::patch('/orders/{order}/status', [AdminController::class, 'updateOrderStatus'])
+                Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])
                     ->name('orders.status');
-                Route::patch('/orders/{order}/payment', [AdminController::class, 'updatePaymentStatus'])
+                Route::patch('/orders/{order}/payment', [OrderController::class, 'updatePaymentStatus'])
                     ->name('orders.payment');
-                Route::get('/users', [AdminController::class, 'users'])
+                Route::get('/users', [UserController::class, 'index'])
                     ->name('users.index');
-                Route::patch('/users/{user}/status', [AdminController::class, 'updateUserStatus'])
+                Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])
                     ->name('users.status');
-                Route::get('/coupons', [AdminController::class, 'coupons'])
+                Route::get('/coupons', [AdminCouponController::class, 'index'])
                     ->name('coupons.index');
-                Route::post('/coupons', [AdminController::class, 'storeCoupon'])
+                Route::post('/coupons', [AdminCouponController::class, 'store'])
                     ->name('coupons.store');
-                Route::post('/uploads/image', [AdminController::class, 'uploadImage'])
+                Route::post('/uploads/image', [CatalogController::class, 'uploadImage'])
                     ->name('uploads.image');
                 Route::post('/orders/{order}/refund', [PaymentController::class, 'refund'])
                     ->name('orders.refund');
-                Route::post('/categories', [AdminController::class, 'storeCategory'])
+                Route::post('/categories', [CatalogController::class, 'storeCategory'])
                     ->name('categories.store');
-                Route::post('/products', [AdminController::class, 'storeProduct'])
+                Route::post('/products', [CatalogController::class, 'storeProduct'])
                     ->name('products.store');
+                Route::get('/brands', [CatalogController::class, 'brands'])
+                    ->name('brands.index');
+                Route::post('/brands', [CatalogController::class, 'storeBrand'])
+                    ->name('brands.store');
+                Route::get('/products/{product}/variants', [CatalogController::class, 'variants'])
+                    ->name('products.variants.index');
+                Route::post('/products/{product}/variants', [CatalogController::class, 'storeVariant'])
+                    ->name('products.variants.store');
+                Route::patch('/variants/{variant}', [CatalogController::class, 'updateVariant'])
+                    ->name('variants.update');
+                Route::delete('/variants/{variant}', [CatalogController::class, 'destroyVariant'])
+                    ->name('variants.destroy');
             });
     });

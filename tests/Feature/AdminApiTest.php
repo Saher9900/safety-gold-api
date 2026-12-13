@@ -1,7 +1,9 @@
 <?php
 
 use App\Enums\UserRole;
+use App\Models\Brand;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -87,4 +89,64 @@ test('admin can manage dashboard orders and users', function (): void {
     ])
         ->assertCreated()
         ->assertJsonPath('data.code', 'SAVE20');
+});
+
+test('admin can create brands and product variants with currency prices', function (): void {
+    $admin = User::factory()->create([
+        'role' => UserRole::Admin,
+        'is_active' => true,
+    ]);
+    Sanctum::actingAs($admin);
+
+    $brandResponse = $this->postJson('/api/v1/admin/brands', [
+        'name' => 'Safety Pro',
+        'is_active' => true,
+    ])
+        ->assertCreated()
+        ->assertJsonPath('data.name', 'Safety Pro')
+        ->assertJsonPath('data.slug', 'safety-pro');
+
+    $productResponse = $this->postJson('/api/v1/admin/products', [
+        'category_id' => \App\Models\Category::factory()->create()->id,
+        'brand_id' => $brandResponse->json('data.id'),
+        'name' => 'Industrial Helmet',
+        'locale' => 'en',
+        'is_active' => true,
+    ])
+        ->assertCreated();
+
+    $productId = $productResponse->json('data.id');
+
+    $variantResponse = $this->postJson('/api/v1/admin/products/'.$productId.'/variants', [
+        'sku' => 'HELMET-TEST-1',
+        'stock_quantity' => 12,
+        'is_active' => true,
+        'prices' => [
+            ['currency' => 'EGP', 'amount' => 500],
+            ['currency' => 'USD', 'amount' => 10],
+        ],
+    ])
+        ->assertCreated()
+        ->assertJsonPath('data.sku', 'HELMET-TEST-1')
+        ->assertJsonPath('data.stock_quantity', 12);
+
+    $variantId = $variantResponse->json('data.id');
+
+    $this->getJson('/api/v1/admin/products/'.$productId.'/variants')
+        ->assertOk()
+        ->assertJsonPath('data.0.sku', 'HELMET-TEST-1')
+        ->assertJsonPath('data.0.prices.0.currency', 'EGP');
+
+    $this->patchJson('/api/v1/admin/variants/'.$variantId, [
+        'stock_quantity' => 20,
+        'prices' => [
+            ['currency' => 'EGP', 'amount' => 550],
+        ],
+    ])
+        ->assertOk()
+        ->assertJsonPath('data.stock_quantity', 20);
+
+    $this->deleteJson('/api/v1/admin/variants/'.$variantId)
+        ->assertOk()
+        ->assertJsonPath('message', 'Variant deleted.');
 });

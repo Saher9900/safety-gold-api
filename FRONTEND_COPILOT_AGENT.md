@@ -72,6 +72,7 @@ Do not introduce a second state-management or UI framework without approval.
 - Customers and activation
 - Coupons
 - Categories and products
+- Brands and product variants
 - Image uploads
 
 ## API Integration Rules
@@ -118,6 +119,7 @@ Admin:
 - Coupons
 - Categories/products
 - Image upload
+- Brand and variant management
 
 ## Response and Validation Rules
 

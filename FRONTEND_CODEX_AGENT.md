@@ -76,6 +76,8 @@ Do not add another UI stack unless the user approves it.
 - Coupon list and creation
 - Category creation
 - Product creation
+- Brand creation and management
+- Variant and currency-price management
 - Image upload
 
 ## API Contract Rules
@@ -139,6 +141,9 @@ Do not upload files directly to public storage.
 Use:
 
 - `POST /api/v1/admin/uploads/image`
+- `GET|POST /api/v1/admin/brands`
+- `GET|POST /api/v1/admin/products/{product}/variants`
+- `PATCH|DELETE /api/v1/admin/variants/{variant}`
 - Multipart/form-data
 - Field name: `image`
 - Optional field: `folder`
