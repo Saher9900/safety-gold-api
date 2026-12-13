@@ -42,6 +42,31 @@ Recommended default:
 
 Do not add another UI stack unless the user approves it.
 
+## Design and Workspace Source of Truth
+
+Do not invent a new visual identity before design assets are provided.
+
+When the user shares the frontend design/workspace, inspect and follow:
+
+- Existing pages and components
+- Figma links or exported Figma files
+- Screenshots or mockups
+- Brand/logo assets
+- Typography and font files
+- Color palette and design tokens
+- Spacing, border, shadow, and radius conventions
+- Desktop and mobile breakpoints
+- English and Arabic layouts
+
+Rules:
+
+- Treat an existing frontend workspace and explicit design files as the visual source of truth.
+- If design files are absent, stop at project discovery and ask for them.
+- Do not replace supplied text, labels, layout, or ordering without approval.
+- Keep Safety Gold branding consistent across English and Arabic.
+- Store reusable design tokens centrally.
+- Do not assume that a logo or image in an unrelated workspace belongs to Safety Gold.
+
 ## Required Product Areas
 
 ### Customer Storefront
@@ -144,6 +169,8 @@ Use:
 - `GET|POST /api/v1/admin/brands`
 - `GET|POST /api/v1/admin/products/{product}/variants`
 - `PATCH|DELETE /api/v1/admin/variants/{variant}`
+- `GET|POST /api/v1/admin/products/{product}/images`
+- `DELETE /api/v1/admin/product-images/{image}`
 - Multipart/form-data
 - Field name: `image`
 - Optional field: `folder`
@@ -151,6 +178,8 @@ Use:
 - Maximum size: 5 MB
 
 Use the returned `storage_path` and `url` values. The frontend must not construct secrets or storage URLs on its own.
+
+Uploaded images can now be attached to products through `POST /api/v1/admin/products/{product}/images`.
 
 For Cloudflare R2 or S3 production storage:
 
@@ -179,6 +208,11 @@ Before completing the frontend:
 ## Known Backend Limits
 
 The backend currently supports COD only for checkout. Card/gateway routes remain dormant and must not be shown until a real provider is enabled.
+
+- Coupon validation derives the subtotal from the authenticated customer's cart. Guests may provide `subtotal` for backward compatibility.
+- The image upload endpoint and product-image attachment endpoint are separate. Store the uploaded `storage_path`, then attach it with the product-image endpoint.
+- Address and checkout coupon edge cases still need frontend integration tests.
+- The backend architecture has been partially refactored: the admin module is split, but checkout/cart/payment architecture cleanup is ongoing.
 
 The backend is code-complete and test-verified locally, but frontend correctness, real-provider checkout, and live Cloud infrastructure still need end-to-end verification.
 

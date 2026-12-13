@@ -133,6 +133,12 @@ Route::prefix('v1')
                     ->name('products.variants.index');
                 Route::post('/products/{product}/variants', [CatalogController::class, 'storeVariant'])
                     ->name('products.variants.store');
+                Route::get('/products/{product}/images', [CatalogController::class, 'images'])
+                    ->name('products.images.index');
+                Route::post('/products/{product}/images', [CatalogController::class, 'storeImage'])
+                    ->name('products.images.store');
+                Route::delete('/product-images/{image}', [CatalogController::class, 'destroyImage'])
+                    ->name('product-images.destroy');
                 Route::patch('/variants/{variant}', [CatalogController::class, 'updateVariant'])
                     ->name('variants.update');
                 Route::delete('/variants/{variant}', [CatalogController::class, 'destroyVariant'])

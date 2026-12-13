@@ -3,23 +3,58 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\ValidateCouponRequest;
 use App\Models\Coupon;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 final class CouponController extends Controller
 {
-    public function validateCoupon(Request $request): JsonResponse
+    public function validateCoupon(ValidateCouponRequest $request): JsonResponse
     {
-        $validated = Validator::make($request->all(), [
-            'code' => ['required', 'string', 'max:50'],
-            'subtotal' => ['required', 'numeric', 'min:0'],
-        ])->validate();
+        $validated = $request->validated();
 
         $currency = (string) $request->attributes->get('api.currency', 'EGP');
+        $subtotal = null;
+
+        $user = Auth::guard('sanctum')->user();
+
+        if ($user !== null) {
+            $cart = $user->cart()->with([
+                'items.variant.prices',
+            ])->first();
+
+            $subtotal = '0.00';
+
+            foreach ($cart?->items ?? [] as $item) {
+                $price = $item->variant->prices
+                    ->first(fn ($variantPrice) => $variantPrice->currency === $currency);
+
+                if ($price === null) {
+                    throw ValidationException::withMessages([
+                        'code' => 'A cart item has no price in '.$currency.'.',
+                    ]);
+                }
+
+                $subtotal = number_format(
+                    (float) $subtotal + ((float) $price->amount * (int) $item->quantity),
+                    2,
+                    '.',
+                    '',
+                );
+            }
+        } elseif (isset($validated['subtotal'])) {
+            $subtotal = number_format((float) $validated['subtotal'], 2, '.', '');
+        }
+
+        if ($subtotal === null) {
+            throw ValidationException::withMessages([
+                'code' => 'Sign in or provide the cart subtotal.',
+            ]);
+        }
+
         $coupon = Coupon::query()
             ->where('code', Str::upper(trim($validated['code'])))
             ->first();
@@ -31,7 +66,7 @@ final class CouponController extends Controller
             || ($coupon->starts_at !== null && $coupon->starts_at->isAfter($now))
             || ($coupon->expires_at !== null && $coupon->expires_at->isBefore($now))
             || ($coupon->usage_limit !== null && $coupon->used_count >= $coupon->usage_limit)
-            || (float) $validated['subtotal'] < (float) $coupon->minimum_subtotal;
+            || (float) $subtotal < (float) $coupon->minimum_subtotal;
 
         if ($invalid) {
             throw ValidationException::withMessages([
@@ -40,9 +75,9 @@ final class CouponController extends Controller
         }
 
         $discount = $coupon->type === 'percentage'
-            ? (float) $validated['subtotal'] * (float) $coupon->value / 100
+            ? (float) $subtotal * (float) $coupon->value / 100
             : (float) $coupon->value;
-        $discount = min((float) $validated['subtotal'], $discount);
+        $discount = min((float) $subtotal, $discount);
 
         return response()->json([
             'data' => [

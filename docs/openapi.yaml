@@ -30,6 +30,35 @@ tags:
   - name: Admin
     description: Administrative catalog, customer, and order operations
 paths:
+  /coupons/validate:
+    post:
+      operationId: validateCoupon
+      summary: Validate a coupon
+      description: Uses the authenticated customer's cart subtotal when a bearer token is supplied. Guests may supply subtotal.
+      tags:
+        - Orders
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Currency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+              properties:
+                code:
+                  type: string
+                subtotal:
+                  type: number
+                  minimum: 0
+      responses:
+        '200':
+          description: Coupon and discount details.
+        '422':
+          description: Invalid coupon or unavailable cart price.
   /categories:
     get:
       operationId: listCategories

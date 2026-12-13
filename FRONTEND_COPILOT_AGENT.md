@@ -42,6 +42,29 @@ Only choose this stack after confirming no frontend repository already defines o
 
 Do not introduce a second state-management or UI framework without approval.
 
+## Design and Workspace Source of Truth
+
+Do not invent a new visual identity before design assets are provided.
+
+When the user shares the frontend design/workspace, inspect and follow:
+
+- Existing pages and components
+- Figma links or exported Figma files
+- Screenshots or mockups
+- Brand/logo assets
+- Typography and font files
+- Color palette and design tokens
+- Desktop and mobile layouts
+- English and Arabic layouts
+
+Rules:
+
+- Treat the supplied workspace and design files as authoritative.
+- If design files are absent, stop and ask for them.
+- Do not replace supplied labels, layout, or brand assets without approval.
+- Store reusable design tokens centrally.
+- Do not assume unrelated images or UI assets belong to Safety Gold.
+
 ## Required Scope
 
 ### Storefront
@@ -159,6 +182,9 @@ Payment providers are disabled for now:
 - Maximum UI file size: 5 MB.
 - Show upload progress and retry/error state.
 - Store returned `storage_path` and use returned `url` for previews.
+- Attach it with `POST /api/v1/admin/products/{product}/images`.
+
+Uploaded images are not attached automatically. Use `POST /api/v1/admin/products/{product}/images` with the returned `storage_path`.
 
 For Cloudflare R2 or S3 production storage:
 
@@ -216,6 +242,14 @@ Backend environment already requires:
 
 Do not treat a locally passing test suite as proof of live payment or Cloud infrastructure.
 
+## Known Backend Limits
+
+- COD is the only enabled checkout method.
+- Coupon validation derives the subtotal from the authenticated customer's cart; guests may provide `subtotal`.
+- Image upload works, and the returned image must be attached with the product-image endpoint.
+- Payment provider routes are infrastructure scaffolding and must remain hidden.
+- Address and coupon checkout should be tested in the frontend before treating them as complete.
+
 ## Verification Gates
 
 No milestone is complete until:
@@ -236,10 +270,11 @@ Before writing code, inspect the frontend workspace and backend contract, then p
 1. Recommended framework and why
 2. Proposed project structure
 3. Environment variables
-4. API client design
-5. Auth/session design
-6. Locale/currency design
-7. Route/page map
-8. Milestone list
+4. Available design assets and brand requirements
+5. API client design
+6. Auth/session design
+7. Locale/currency design
+8. Route/page map
+9. Milestone list
 
 Stop and wait for user approval. Do not create the application foundation until approved.

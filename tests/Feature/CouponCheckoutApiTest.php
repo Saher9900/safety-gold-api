@@ -84,3 +84,38 @@ test('checkout applies coupon and shipping totals atomically', function (): void
 
     expect($coupon->fresh()->used_count)->toBe(1);
 });
+
+test('authenticated coupon validation derives subtotal from the cart', function (): void {
+    $user = User::factory()->create(['is_active' => true]);
+    Sanctum::actingAs($user);
+
+    Coupon::query()->create([
+        'code' => 'CART10',
+        'type' => 'percentage',
+        'currency' => 'EGP',
+        'value' => '10',
+        'minimum_subtotal' => '500',
+        'is_active' => true,
+    ]);
+
+    $product = Product::factory()->create();
+    $variant = ProductVariant::factory()->for($product)->create([
+        'stock_quantity' => 10,
+    ]);
+    VariantPrice::factory()->for($variant, 'variant')->create([
+        'currency' => 'EGP',
+        'amount' => '500.00',
+    ]);
+
+    $this->postJson('/api/v1/cart/items?currency=EGP', [
+        'product_variant_id' => $variant->id,
+        'quantity' => 2,
+    ])
+        ->assertOk();
+
+    $this->postJson('/api/v1/coupons/validate?currency=EGP', [
+        'code' => 'CART10',
+    ])
+        ->assertOk()
+        ->assertJsonPath('data.discount', '100.00');
+});

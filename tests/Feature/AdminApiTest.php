@@ -150,3 +150,28 @@ test('admin can create brands and product variants with currency prices', functi
         ->assertOk()
         ->assertJsonPath('message', 'Variant deleted.');
 });
+
+test('admin can attach and list product images', function (): void {
+    $admin = User::factory()->create([
+        'role' => UserRole::Admin,
+        'is_active' => true,
+    ]);
+    Sanctum::actingAs($admin);
+
+    $category = \App\Models\Category::factory()->create();
+    $product = Product::factory()->for($category)->create();
+
+    $this->postJson('/api/v1/admin/products/'.$product->id.'/images', [
+        'storage_path' => 'products/helmet.png',
+        'alt_text_en' => 'Safety helmet',
+        'alt_text_ar' => 'خوذة سلامة',
+        'sort_order' => 1,
+    ])
+        ->assertCreated()
+        ->assertJsonPath('data.storage_path', 'products/helmet.png')
+        ->assertJsonPath('data.alt_text_en', 'Safety helmet');
+
+    $this->getJson('/api/v1/admin/products/'.$product->id.'/images')
+        ->assertOk()
+        ->assertJsonPath('data.0.storage_path', 'products/helmet.png');
+});
