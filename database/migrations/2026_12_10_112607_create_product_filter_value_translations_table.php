@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_filter_value_id')
                 ->constrained()
+                ->name('pf_value_translation_fk')
                 ->cascadeOnDelete();
             $table->string('locale', 10);
             $table->string('label');

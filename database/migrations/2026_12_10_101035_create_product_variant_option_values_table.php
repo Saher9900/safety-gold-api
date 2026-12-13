@@ -21,6 +21,7 @@ return new class extends Migration
             $table->unsignedBigInteger('product_option_value_id');
 
             $table->foreign(['product_option_value_id', 'product_option_id'])
+                ->name('pvov_option_value_fk')
                 ->references(['id', 'product_option_id'])
                 ->on('product_option_values')
                 ->cascadeOnDelete();

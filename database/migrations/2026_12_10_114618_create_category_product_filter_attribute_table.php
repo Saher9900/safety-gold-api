@@ -17,6 +17,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->foreignId('product_filter_attribute_id')
                 ->constrained()
+                ->name('cpfa_attribute_fk')
                 ->cascadeOnDelete();
 
             $table->primary(['category_id', 'product_filter_attribute_id']);

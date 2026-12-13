@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_specification_id')
                 ->constrained()
+                ->name('spec_translation_spec_fk')
                 ->cascadeOnDelete();
             $table->string('locale', 10);
             $table->string('label');
