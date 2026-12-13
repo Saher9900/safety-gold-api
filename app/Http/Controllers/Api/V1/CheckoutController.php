@@ -24,7 +24,7 @@ final class CheckoutController extends Controller
     {
         $validated = Validator::make($request->all(), [
             'address_id' => ['required', 'integer', 'min:1'],
-            'payment_method' => ['required', 'string', 'in:cash_on_delivery,card,gateway'],
+            'payment_method' => ['required', 'string', 'in:cash_on_delivery'],
             'coupon_code' => ['sometimes', 'nullable', 'string', 'max:50'],
         ])->validate();
 
