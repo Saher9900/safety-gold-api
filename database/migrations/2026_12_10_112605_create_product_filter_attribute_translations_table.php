@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::create('product_filter_attribute_translations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_filter_attribute_id')
-                ->constrained()
-                ->name('pf_attr_translation_fk')
+                ->constrained('product_filter_attributes', 'id', 'pf_attr_translation_fk')
                 ->cascadeOnDelete();
             $table->string('locale', 10);
             $table->string('label');

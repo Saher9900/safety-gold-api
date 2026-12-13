@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::create('product_specification_translations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_specification_id')
-                ->constrained()
-                ->name('spec_translation_spec_fk')
+                ->constrained('product_specifications', 'id', 'spec_translation_spec_fk')
                 ->cascadeOnDelete();
             $table->string('locale', 10);
             $table->string('label');
