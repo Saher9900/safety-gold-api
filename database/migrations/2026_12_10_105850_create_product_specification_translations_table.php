@@ -11,6 +11,25 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('product_specification_translations')) {
+            if (! Schema::hasForeignKey('product_specification_translations', ['product_specification_id'])) {
+                Schema::table('product_specification_translations', function (Blueprint $table) {
+                    $table->foreign(['product_specification_id'], 'spec_translation_spec_fk')
+                        ->references(['id'])
+                        ->on('product_specifications')
+                        ->cascadeOnDelete();
+                });
+            }
+
+            if (! Schema::hasIndex('product_specification_translations', ['product_specification_id', 'locale'], 'unique')) {
+                Schema::table('product_specification_translations', function (Blueprint $table) {
+                    $table->unique(['product_specification_id', 'locale'], 'spec_translation_locale_uq');
+                });
+            }
+
+            return;
+        }
+
         Schema::create('product_specification_translations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_specification_id')
@@ -21,7 +40,7 @@ return new class extends Migration
             $table->text('value');
             $table->timestamps();
 
-            $table->unique(['product_specification_id', 'locale']);
+            $table->unique(['product_specification_id', 'locale'], 'spec_translation_locale_uq');
         });
     }
 

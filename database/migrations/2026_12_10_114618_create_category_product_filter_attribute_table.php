@@ -11,6 +11,40 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('category_product_filter_attribute')) {
+            if (! Schema::hasForeignKey('category_product_filter_attribute', ['category_id'])) {
+                Schema::table('category_product_filter_attribute', function (Blueprint $table) {
+                    $table->foreign(['category_id'], 'cpfa_category_fk')
+                        ->references(['id'])
+                        ->on('categories')
+                        ->cascadeOnDelete();
+                });
+            }
+
+            if (! Schema::hasForeignKey('category_product_filter_attribute', ['product_filter_attribute_id'])) {
+                Schema::table('category_product_filter_attribute', function (Blueprint $table) {
+                    $table->foreign(['product_filter_attribute_id'], 'cpfa_attribute_fk')
+                        ->references(['id'])
+                        ->on('product_filter_attributes')
+                        ->cascadeOnDelete();
+                });
+            }
+
+            if (! Schema::hasIndex('category_product_filter_attribute', ['category_id', 'product_filter_attribute_id'], 'primary')) {
+                Schema::table('category_product_filter_attribute', function (Blueprint $table) {
+                    $table->primary(['category_id', 'product_filter_attribute_id']);
+                });
+            }
+
+            if (! Schema::hasIndex('category_product_filter_attribute', ['product_filter_attribute_id', 'category_id'])) {
+                Schema::table('category_product_filter_attribute', function (Blueprint $table) {
+                    $table->index(['product_filter_attribute_id', 'category_id'], 'cpfa_attribute_category_idx');
+                });
+            }
+
+            return;
+        }
+
         Schema::create('category_product_filter_attribute', function (Blueprint $table) {
             $table->foreignId('category_id')
                 ->constrained()
@@ -20,7 +54,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             $table->primary(['category_id', 'product_filter_attribute_id']);
-            $table->index(['product_filter_attribute_id', 'category_id']);
+            $table->index(['product_filter_attribute_id', 'category_id'], 'cpfa_attribute_category_idx');
         });
     }
 

@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
 
-            $table->unique(['product_filter_attribute_id', 'value']);
+            $table->unique(['product_filter_attribute_id', 'value'], 'pf_attr_value_uq');
         });
     }
 
