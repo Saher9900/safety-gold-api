@@ -2,8 +2,14 @@
 
 use App\Enums\UserRole;
 use App\Models\Brand;
+use App\Models\Cart;
+use App\Models\CartItem;
+use App\Models\Category;
+use App\Models\CategoryTranslation;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\ProductTranslation;
+use App\Models\ProductVariant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -145,10 +151,30 @@ test('admin can create brands and product variants with currency prices', functi
     ])
         ->assertOk()
         ->assertJsonPath('data.stock_quantity', 20);
+    $this->assertDatabaseMissing('variant_prices', [
+        'product_variant_id' => $variantId,
+        'currency' => 'USD',
+    ]);
 
     $this->deleteJson('/api/v1/admin/variants/'.$variantId)
         ->assertOk()
         ->assertJsonPath('message', 'Variant deleted.');
+
+    $this->patchJson('/api/v1/admin/brands/'.$brandResponse->json('data.id'), [
+        'name' => 'Safety Pro Updated',
+        'slug' => 'safety-pro-updated',
+        'is_active' => false,
+    ])
+        ->assertOk()
+        ->assertJsonPath('data.slug', 'safety-pro-updated');
+
+    $this->deleteJson('/api/v1/admin/brands/'.$brandResponse->json('data.id'))
+        ->assertOk()
+        ->assertJsonPath('message', 'Brand deleted.');
+    $this->assertDatabaseHas('products', [
+        'id' => $productId,
+        'brand_id' => null,
+    ]);
 });
 
 test('admin can attach and list product images', function (): void {
@@ -174,4 +200,89 @@ test('admin can attach and list product images', function (): void {
     $this->getJson('/api/v1/admin/products/'.$product->id.'/images')
         ->assertOk()
         ->assertJsonPath('data.0.storage_path', 'products/helmet.png');
+});
+
+test('admin can list edit and delete products and categories safely', function (): void {
+    $admin = User::factory()->create([
+        'role' => UserRole::Admin,
+        'is_active' => true,
+    ]);
+    Sanctum::actingAs($admin);
+
+    $category = Category::factory()->create(['image_path' => 'categories/head.jpg']);
+    CategoryTranslation::factory()->for($category)->create([
+        'locale' => 'en',
+        'name' => 'Head Protection',
+        'slug' => 'head-protection',
+    ]);
+    $product = Product::factory()->for($category)->create(['is_active' => true]);
+    ProductTranslation::factory()->for($product)->create([
+        'locale' => 'en',
+        'name' => 'Safety Helmet',
+        'slug' => 'safety-helmet',
+    ]);
+
+    $this->getJson('/api/v1/admin/categories?locale=en')
+        ->assertOk()
+        ->assertJsonPath('data.0.name', 'Head Protection');
+
+    $this->getJson('/api/v1/admin/products?locale=en&currency=EGP')
+        ->assertOk()
+        ->assertJsonPath('data.0.name', 'Safety Helmet')
+        ->assertJsonPath('data.0.is_active', true);
+
+    $this->patchJson('/api/v1/admin/products/'.$product->id, [
+        'category_id' => $category->id,
+        'brand_id' => null,
+        'country_of_origin' => 'Egypt',
+        'is_active' => false,
+        'name' => 'Updated Safety Helmet',
+        'locale' => 'en',
+        'description' => 'Updated product details.',
+    ])
+        ->assertOk()
+        ->assertJsonPath('data.id', $product->id);
+
+    $this->patchJson('/api/v1/admin/categories/'.$category->id, [
+        'name' => 'Head Gear',
+        'locale' => 'en',
+        'parent_id' => null,
+        'image_path' => null,
+        'is_active' => true,
+        'sort_order' => 1,
+    ])
+        ->assertOk();
+
+    $this->assertDatabaseHas('categories', [
+        'id' => $category->id,
+        'image_path' => null,
+    ]);
+    $this->assertDatabaseHas('product_translations', [
+        'product_id' => $product->id,
+        'locale' => 'en',
+        'name' => 'Updated Safety Helmet',
+    ]);
+
+    $this->deleteJson('/api/v1/admin/categories/'.$category->id)
+        ->assertStatus(409);
+
+    $variant = ProductVariant::factory()->for($product)->create();
+    $customer = User::factory()->create();
+    $cart = Cart::query()->create(['user_id' => $customer->id, 'currency' => 'EGP']);
+    CartItem::query()->create([
+        'cart_id' => $cart->id,
+        'product_variant_id' => $variant->id,
+        'quantity' => 1,
+    ]);
+
+    $this->deleteJson('/api/v1/admin/products/'.$product->id)
+        ->assertStatus(409);
+
+    CartItem::query()->where('cart_id', $cart->id)->delete();
+    $this->deleteJson('/api/v1/admin/products/'.$product->id)
+        ->assertOk()
+        ->assertJsonPath('message', 'Product deleted.');
+    $this->deleteJson('/api/v1/admin/categories/'.$category->id)
+        ->assertOk()
+        ->assertJsonPath('message', 'Category deleted.');
 });

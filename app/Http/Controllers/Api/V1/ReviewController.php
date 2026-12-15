@@ -35,6 +35,7 @@ final class ReviewController extends Controller
                 'title' => $review->title,
                 'body' => $review->body,
                 'is_verified_purchase' => $review->is_verified_purchase,
+                'is_owner' => $request->user()?->getKey() === $review->user_id,
                 'author' => $review->user->name,
                 'created_at' => $review->created_at?->toISOString(),
             ]);

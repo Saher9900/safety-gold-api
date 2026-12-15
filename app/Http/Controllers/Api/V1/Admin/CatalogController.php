@@ -11,6 +11,7 @@ use App\Http\Requests\Api\V1\Admin\StoreVariantRequest;
 use App\Http\Requests\Api\V1\Admin\UpdateVariantRequest;
 use App\Http\Resources\Api\V1\Admin\AdminVariantResource;
 use App\Http\Resources\Api\V1\Admin\AdminProductImageResource;
+use App\Http\Resources\Api\V1\ProductResource;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\CategoryTranslation;
@@ -26,6 +27,50 @@ use Illuminate\Support\Str;
 
 final class CatalogController extends Controller
 {
+    public function categories(Request $request): JsonResponse
+    {
+        $locale = (string) $request->attributes->get('api.locale', 'en');
+        $categories = Category::query()
+            ->with('translations')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(static function ($category) use ($locale): array {
+                $translation = $category->translations
+                    ->first(fn ($item) => $item->locale === $locale);
+
+                return [
+                    'id' => (int) $category->id,
+                    'name' => $translation?->name,
+                    'slug' => $translation?->slug,
+                    'description' => $translation?->description,
+                    'image_path' => $category->image_path,
+                    'parent_id' => $category->parent_id === null ? null : (int) $category->parent_id,
+                    'sort_order' => (int) $category->sort_order,
+                    'is_active' => (bool) $category->is_active,
+                ];
+            });
+
+        return response()->json(['data' => $categories]);
+    }
+
+    public function products(Request $request): JsonResponse
+    {
+        $products = Product::query()
+            ->with([
+                'translations',
+                'category.translations',
+                'brand',
+                'variants.prices',
+                'images',
+            ])
+            ->orderBy('id')
+            ->paginate(min(max($request->integer('per_page', 100), 1), 100))
+            ->withQueryString();
+
+        return ProductResource::collection($products)->response();
+    }
+
     public function brands(): JsonResponse
     {
         $brands = Brand::query()->withCount('products')->orderBy('name')->paginate(20)->withQueryString();
@@ -55,6 +100,26 @@ final class CatalogController extends Controller
         return response()->json(['data' => $brand], 201);
     }
 
+    public function updateBrand(StoreBrandRequest $request, Brand $brand): JsonResponse
+    {
+        $validated = $request->validated();
+        $brand->update([
+            'name' => $validated['name'],
+            'slug' => $validated['slug'] ?? Str::slug($validated['name']),
+            'logo_path' => $validated['logo_path'] ?? $brand->logo_path,
+            'is_active' => $validated['is_active'] ?? $brand->is_active,
+        ]);
+
+        return response()->json(['data' => $brand->fresh()]);
+    }
+
+    public function destroyBrand(Brand $brand): JsonResponse
+    {
+        $brand->delete();
+
+        return response()->json(['message' => 'Brand deleted.']);
+    }
+
     public function storeCategory(StoreCategoryRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -82,6 +147,60 @@ final class CatalogController extends Controller
         return response()->json(['data' => $category->load('translations')], 201);
     }
 
+    public function updateCategory(StoreCategoryRequest $request, Category $category): JsonResponse
+    {
+        $validated = $request->validated();
+        $locale = $validated['locale'] ?? 'en';
+        $parentId = $validated['parent_id'] ?? null;
+        $ancestorId = $parentId;
+        while ($ancestorId !== null) {
+            if ((int) $ancestorId === (int) $category->getKey()) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'parent_id' => 'A category cannot be nested under itself or one of its descendants.',
+                ]);
+            }
+            $ancestorId = Category::query()->whereKey($ancestorId)->value('parent_id');
+        }
+
+        DB::transaction(function () use ($category, $validated, $locale): void {
+            $category->update([
+                'parent_id' => $validated['parent_id'] ?? null,
+                'image_path' => \array_key_exists('image_path', $validated)
+                    ? $validated['image_path']
+                    : $category->image_path,
+                'is_active' => $validated['is_active'] ?? $category->is_active,
+                'sort_order' => $validated['sort_order'] ?? $category->sort_order,
+            ]);
+
+            CategoryTranslation::query()->updateOrCreate(
+                ['category_id' => $category->getKey(), 'locale' => $locale],
+                [
+                    'name' => $validated['name'],
+                    'slug' => Str::slug($validated['name']),
+                    'description' => $validated['description'] ?? null,
+                ],
+            );
+        });
+
+        return response()->json(['data' => $category->fresh()->load('translations')]);
+    }
+
+    public function destroyCategory(Category $category): JsonResponse
+    {
+        if (
+            $category->children()->exists()
+            || Product::query()->where('category_id', $category->getKey())->exists()
+        ) {
+            return response()->json([
+                'message' => "Move or delete this category's products and subcategories before deleting it.",
+            ], 409);
+        }
+
+        $category->delete();
+
+        return response()->json(['message' => 'Category deleted.']);
+    }
+
     public function storeProduct(StoreProductRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -107,6 +226,50 @@ final class CatalogController extends Controller
         });
 
         return response()->json(['data' => $product->load('translations')], 201);
+    }
+
+    public function updateProduct(StoreProductRequest $request, Product $product): JsonResponse
+    {
+        $validated = $request->validated();
+        $locale = $validated['locale'] ?? 'en';
+
+        DB::transaction(function () use ($product, $validated, $locale): void {
+            $product->update([
+                'category_id' => $validated['category_id'],
+                'brand_id' => $validated['brand_id'] ?? null,
+                'country_of_origin' => $validated['country_of_origin'] ?? null,
+                'is_active' => $validated['is_active'] ?? $product->is_active,
+            ]);
+
+            ProductTranslation::query()->updateOrCreate(
+                ['product_id' => $product->getKey(), 'locale' => $locale],
+                [
+                    'name' => $validated['name'],
+                    'slug' => Str::slug($validated['name']),
+                    'description' => $validated['description'] ?? null,
+                ],
+            );
+        });
+
+        return response()->json(['data' => $product->fresh()->load('translations')]);
+    }
+
+    public function destroyProduct(Product $product): JsonResponse
+    {
+        $isInCart = DB::table('cart_items')
+            ->join('product_variants', 'product_variants.id', '=', 'cart_items.product_variant_id')
+            ->where('product_variants.product_id', $product->getKey())
+            ->exists();
+
+        if ($isInCart) {
+            return response()->json([
+                'message' => "Remove this product from customers' carts before deleting it.",
+            ], 409);
+        }
+
+        $product->delete();
+
+        return response()->json(['message' => 'Product deleted.']);
     }
 
     public function variants(Product $product): JsonResponse
@@ -160,14 +323,22 @@ final class CatalogController extends Controller
             ], static fn (mixed $value): bool => $value !== null);
             $variant->update($updates);
 
-            foreach ($validated['prices'] ?? [] as $price) {
-                VariantPrice::query()->updateOrCreate(
-                    [
-                        'product_variant_id' => $variant->getKey(),
-                        'currency' => strtoupper($price['currency']),
-                    ],
-                    ['amount' => number_format((float) $price['amount'], 2, '.', '')],
+            if (\array_key_exists('prices', $validated)) {
+                $currencies = array_map(
+                    static fn (array $price): string => strtoupper($price['currency']),
+                    $validated['prices'],
                 );
+                $variant->prices()->whereNotIn('currency', $currencies)->delete();
+
+                foreach ($validated['prices'] as $price) {
+                    VariantPrice::query()->updateOrCreate(
+                        [
+                            'product_variant_id' => $variant->getKey(),
+                            'currency' => strtoupper($price['currency']),
+                        ],
+                        ['amount' => number_format((float) $price['amount'], 2, '.', '')],
+                    );
+                }
             }
         });
 
@@ -176,6 +347,12 @@ final class CatalogController extends Controller
 
     public function destroyVariant(ProductVariant $variant): JsonResponse
     {
+        if (DB::table('cart_items')->where('product_variant_id', $variant->getKey())->exists()) {
+            return response()->json([
+                'message' => "Remove this variant from customers' carts before deleting it.",
+            ], 409);
+        }
+
         $variant->delete();
 
         return response()->json(['message' => 'Variant deleted.']);

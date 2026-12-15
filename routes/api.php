@@ -1,20 +1,21 @@
 <?php
 
-use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\AddressController;
 use App\Http\Controllers\Api\V1\Admin\CatalogController;
 use App\Http\Controllers\Api\V1\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController;
 use App\Http\Controllers\Api\V1\Admin\OrderController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
-use App\Http\Controllers\Api\V1\AddressController;
+use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CartController;
+use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckoutController;
+use App\Http\Controllers\Api\V1\ContactSettingsController;
 use App\Http\Controllers\Api\V1\CouponController as PublicCouponController;
 use App\Http\Controllers\Api\V1\PaymentController;
+use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ReviewController;
 use App\Http\Controllers\Api\V1\WishlistController;
-use App\Http\Controllers\Api\V1\CategoryController;
-use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Middleware\EnsureActiveAccount;
 use App\Http\Middleware\EnsureAdminAccount;
 use App\Http\Middleware\SetApiContext;
@@ -46,6 +47,8 @@ Route::prefix('v1')
             ->name('products.show');
         Route::get('/products/{slug}/reviews', [ReviewController::class, 'index'])
             ->name('products.reviews.index');
+        Route::get('/contact-settings', [ContactSettingsController::class, 'show'])
+            ->name('contact-settings.show');
         Route::post('/coupons/validate', [PublicCouponController::class, 'validateCoupon'])
             ->name('coupons.validate');
 
@@ -103,6 +106,10 @@ Route::prefix('v1')
             ->group(function (): void {
                 Route::get('/dashboard', DashboardController::class)
                     ->name('dashboard');
+                Route::get('/contact-settings', [ContactSettingsController::class, 'show'])
+                    ->name('contact-settings.show');
+                Route::put('/contact-settings', [ContactSettingsController::class, 'update'])
+                    ->name('contact-settings.update');
                 Route::get('/orders', [OrderController::class, 'index'])
                     ->name('orders.index');
                 Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])
@@ -123,12 +130,28 @@ Route::prefix('v1')
                     ->name('orders.refund');
                 Route::post('/categories', [CatalogController::class, 'storeCategory'])
                     ->name('categories.store');
+                Route::get('/categories', [CatalogController::class, 'categories'])
+                    ->name('categories.index');
+                Route::patch('/categories/{category}', [CatalogController::class, 'updateCategory'])
+                    ->name('categories.update');
+                Route::delete('/categories/{category}', [CatalogController::class, 'destroyCategory'])
+                    ->name('categories.destroy');
                 Route::post('/products', [CatalogController::class, 'storeProduct'])
                     ->name('products.store');
+                Route::get('/products', [CatalogController::class, 'products'])
+                    ->name('products.index');
+                Route::patch('/products/{product}', [CatalogController::class, 'updateProduct'])
+                    ->name('products.update');
+                Route::delete('/products/{product}', [CatalogController::class, 'destroyProduct'])
+                    ->name('products.destroy');
                 Route::get('/brands', [CatalogController::class, 'brands'])
                     ->name('brands.index');
                 Route::post('/brands', [CatalogController::class, 'storeBrand'])
                     ->name('brands.store');
+                Route::patch('/brands/{brand}', [CatalogController::class, 'updateBrand'])
+                    ->name('brands.update');
+                Route::delete('/brands/{brand}', [CatalogController::class, 'destroyBrand'])
+                    ->name('brands.destroy');
                 Route::get('/products/{product}/variants', [CatalogController::class, 'variants'])
                     ->name('products.variants.index');
                 Route::post('/products/{product}/variants', [CatalogController::class, 'storeVariant'])

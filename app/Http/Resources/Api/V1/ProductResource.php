@@ -55,7 +55,7 @@ class ProductResource extends JsonResource
         $images = $this->relationLoaded('images')
             ? $this->images->map(fn ($image) => [
                 'id' => (int) $image->getKey(),
-                'storage_path' => $image->storage_path,
+                'storage_path' => $this->imageUrl($image->storage_path),
                 'alt_text' => $locale === 'ar' ? $image->alt_text_ar : $image->alt_text_en,
                 'sort_order' => (int) $image->sort_order,
             ])->values()->all()
@@ -99,6 +99,7 @@ class ProductResource extends JsonResource
             'slug' => $translation?->slug,
             'description' => $translation?->description,
             'country_of_origin' => $this->country_of_origin,
+            'is_active' => (bool) $this->is_active,
             'category' => $category,
             'brand' => $brand,
             'images' => $images,
@@ -106,5 +107,18 @@ class ProductResource extends JsonResource
             'specifications' => $specifications,
             'filters' => $filters,
         ];
+    }
+
+    private function imageUrl(string $storagePath): string
+    {
+        if (str_starts_with($storagePath, 'http://') || str_starts_with($storagePath, 'https://')) {
+            return $storagePath;
+        }
+
+        $disk = config('filesystems.default') === 's3' ? 's3' : 'public';
+
+        return $disk === 'public'
+            ? asset('storage/'.$storagePath)
+            : \Illuminate\Support\Facades\Storage::disk($disk)->url($storagePath);
     }
 }
