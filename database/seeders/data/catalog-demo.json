@@ -1,0 +1,1486 @@
+{
+  "categories": [
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "حماية الرأس",
+          "slug": "head-protection-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Head Protection",
+          "slug": "head-protection",
+          "description": null
+        }
+      ],
+      "image_path": "categories/AimhBzoov0d8wKUgjkk7pkQTLroDMf2xsrudBFdt.jpg",
+      "parent_id": null,
+      "is_active": true,
+      "sort_order": 1,
+      "slug": "head-protection",
+      "parent_slug": null,
+      "image_asset": "categories/head-protection.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "حماية اليدين",
+          "slug": "hand-protection-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Hand Protection",
+          "slug": "hand-protection",
+          "description": "Cut, chemical, and thermal gloves"
+        }
+      ],
+      "image_path": "categories/MPod54c8fq2m0WyG3sY39iQUY84VrYRmyeluVof9.jpg",
+      "parent_id": null,
+      "is_active": true,
+      "sort_order": 2,
+      "slug": "hand-protection",
+      "parent_slug": null,
+      "image_asset": "categories/hand-protection.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "حماية القدمين",
+          "slug": "foot-protection-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Foot Protection",
+          "slug": "foot-protection",
+          "description": "Safety shoes and protective boots"
+        }
+      ],
+      "image_path": "categories/ncpQzuLJv449Te6CoGfN1A508fZkJfrswx0ospnk.jpg",
+      "parent_id": null,
+      "is_active": true,
+      "sort_order": 3,
+      "slug": "foot-protection",
+      "parent_slug": null,
+      "image_asset": "categories/foot-protection.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "ملابس العمل",
+          "slug": "workwear-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Workwear",
+          "slug": "workwear",
+          "description": "High-visibility and industrial workwear"
+        }
+      ],
+      "image_path": "categories/h7BXo3iw9cJvfRQzk6EXziVnE4ZVIJFmcPUvh9pC.jpg",
+      "parent_id": null,
+      "is_active": true,
+      "sort_order": 4,
+      "slug": "workwear",
+      "parent_slug": null,
+      "image_asset": "categories/workwear.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "الحماية التنفسية",
+          "slug": "respiratory-protection-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Respiratory Protection",
+          "slug": "respiratory-protection",
+          "description": "Masks, respirators, and filters"
+        }
+      ],
+      "image_path": "categories/HuPss1M9vhTCzlMARaon2nQAD7MkKbZh6lw1loek.jpg",
+      "parent_id": null,
+      "is_active": true,
+      "sort_order": 5,
+      "slug": "respiratory-protection",
+      "parent_slug": null,
+      "image_asset": "categories/respiratory-protection.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "حماية السمع والسقوط",
+          "slug": "hearing-fall-protection-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Hearing, Fall & Safety Equipment",
+          "slug": "hearing-fall-safety-equipment",
+          "description": "Harnesses, ear muffs, and site equipment"
+        }
+      ],
+      "image_path": "categories/XRj4Qb1ASw4EDb97TCHvqiUomvLjNfTWG7MetLye.jpg",
+      "parent_id": null,
+      "is_active": true,
+      "sort_order": 6,
+      "slug": "hearing-fall-safety-equipment",
+      "parent_slug": null,
+      "image_asset": "categories/hearing-fall-safety-equipment.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "قفازات مقاومة للمواد الكيميائية",
+          "slug": "kfazat-mkaom-llmoad-alkymyayy",
+          "description": "قفازات واقية مقاومة للمواد الكيميائية للتعامل الصناعي والصيانة."
+        },
+        {
+          "locale": "en",
+          "name": "Chemical Gloves",
+          "slug": "chemical-gloves",
+          "description": "Chemical-resistant gloves for industrial handling and maintenance."
+        }
+      ],
+      "image_path": "categories/MPod54c8fq2m0WyG3sY39iQUY84VrYRmyeluVof9.jpg",
+      "parent_id": 2,
+      "is_active": true,
+      "sort_order": 1,
+      "slug": "chemical-gloves",
+      "parent_slug": "hand-protection",
+      "image_asset": "categories/chemical-gloves.jpg"
+    },
+    {
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "فلاتر أجهزة التنفس",
+          "slug": "flatr-aghz-altnfs",
+          "description": "خراطيش بديلة للجسيمات والأبخرة لأجهزة التنفس المتوافقة."
+        },
+        {
+          "locale": "en",
+          "name": "Respirator Filters",
+          "slug": "respirator-filters",
+          "description": "Replacement particulate and vapor cartridges for compatible respirators."
+        }
+      ],
+      "image_path": "categories/HuPss1M9vhTCzlMARaon2nQAD7MkKbZh6lw1loek.jpg",
+      "parent_id": 5,
+      "is_active": true,
+      "sort_order": 1,
+      "slug": "respirator-filters",
+      "parent_slug": "respiratory-protection",
+      "image_asset": "categories/respirator-filters.jpg"
+    }
+  ],
+  "brands": [
+    {
+      "slug": "apex",
+      "name": "Apex Safety",
+      "logo_path": null,
+      "is_active": true
+    },
+    {
+      "slug": "aegis",
+      "name": "Aegis PPE",
+      "logo_path": null,
+      "is_active": true
+    },
+    {
+      "slug": "guardian",
+      "name": "Guardian Industrial",
+      "logo_path": null,
+      "is_active": true
+    }
+  ],
+  "products": [
+    {
+      "category_slug": "head-protection",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "خوذة سلامة",
+          "slug": "apex-safety-helmet-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Safety Helmet",
+          "slug": "apex-safety-helmet",
+          "description": "Vented industrial safety helmet with adjustable ratchet suspension."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "HELMET-001",
+          "stock_quantity": 25,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "500"
+            },
+            {
+              "currency": "USD",
+              "amount": "10.25"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Safety Helmet",
+          "alt_text_ar": "خوذة سلامة",
+          "sort_order": 1,
+          "asset": "products/apex-safety-helmet.jpg"
+        }
+      ],
+      "specifications": [
+        {
+          "sort_order": 1,
+          "translations": [
+            {
+              "locale": "ar",
+              "label": "بلد المنشأ",
+              "value": "Egypt"
+            },
+            {
+              "locale": "en",
+              "label": "Country of origin",
+              "value": "Egypt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_slug": "hand-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "قفازات مقاومة للقطع",
+          "slug": "cut-resistant-gloves-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Cut Resistant Gloves",
+          "slug": "cut-resistant-gloves",
+          "description": "Cut-resistant nitrile gloves for industrial handling."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "GLOVE-001",
+          "stock_quantity": 40,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "190"
+            },
+            {
+              "currency": "USD",
+              "amount": "4"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Cut Resistant Gloves",
+          "alt_text_ar": "قفازات مقاومة للقطع",
+          "sort_order": 1,
+          "asset": "products/cut-resistant-gloves.jpg"
+        }
+      ],
+      "specifications": [
+        {
+          "sort_order": 1,
+          "translations": [
+            {
+              "locale": "ar",
+              "label": "بلد المنشأ",
+              "value": "Egypt"
+            },
+            {
+              "locale": "en",
+              "label": "Country of origin",
+              "value": "Egypt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_slug": "foot-protection",
+      "brand_slug": "guardian",
+      "country_of_origin": "China",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "حذاء سلامة بواقي فولاذية",
+          "slug": "steel-toe-safety-boots-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Steel Toe Safety Boots",
+          "slug": "steel-toe-safety-boots",
+          "description": "Protective steel-toe boots for construction and industrial sites."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "BOOT-001",
+          "stock_quantity": 18,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "1250"
+            },
+            {
+              "currency": "USD",
+              "amount": "26"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Steel Toe Safety Boots",
+          "alt_text_ar": "حذاء سلامة بواقي فولاذية",
+          "sort_order": 1,
+          "asset": "products/steel-toe-safety-boots.jpg"
+        }
+      ],
+      "specifications": [
+        {
+          "sort_order": 1,
+          "translations": [
+            {
+              "locale": "ar",
+              "label": "بلد المنشأ",
+              "value": "China"
+            },
+            {
+              "locale": "en",
+              "label": "Country of origin",
+              "value": "China"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_slug": "workwear",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "سترة عاكسة مرئية",
+          "slug": "high-visibility-vest-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "High Visibility Vest",
+          "slug": "high-visibility-vest",
+          "description": "Lightweight high-visibility vest for road and site work."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "VEST-001",
+          "stock_quantity": 50,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "350"
+            },
+            {
+              "currency": "USD",
+              "amount": "7.25"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "High Visibility Vest",
+          "alt_text_ar": "سترة عاكسة مرئية",
+          "sort_order": 1,
+          "asset": "products/high-visibility-vest.jpg"
+        }
+      ],
+      "specifications": [
+        {
+          "sort_order": 1,
+          "translations": [
+            {
+              "locale": "ar",
+              "label": "بلد المنشأ",
+              "value": "Egypt"
+            },
+            {
+              "locale": "en",
+              "label": "Country of origin",
+              "value": "Egypt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_slug": "respiratory-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Europe",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "قناع تنفس للاستعمال مرة واحدة",
+          "slug": "disposable-respirator-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Disposable Respirator",
+          "slug": "disposable-respirator",
+          "description": "Multi-purpose protective respirator for dusty environments."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "RESP-001",
+          "stock_quantity": 100,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "75"
+            },
+            {
+              "currency": "USD",
+              "amount": "1.6"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Disposable Respirator",
+          "alt_text_ar": "قناع تنفس للاستعمال مرة واحدة",
+          "sort_order": 1,
+          "asset": "products/disposable-respirator.jpg"
+        }
+      ],
+      "specifications": [
+        {
+          "sort_order": 1,
+          "translations": [
+            {
+              "locale": "ar",
+              "label": "بلد المنشأ",
+              "value": "Europe"
+            },
+            {
+              "locale": "en",
+              "label": "Country of origin",
+              "value": "Europe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_slug": "hearing-fall-safety-equipment",
+      "brand_slug": "guardian",
+      "country_of_origin": "Europe",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "واقيات أذن سلامة",
+          "slug": "safety-ear-muffs-ar",
+          "description": null
+        },
+        {
+          "locale": "en",
+          "name": "Safety Ear Muffs",
+          "slug": "safety-ear-muffs",
+          "description": "Comfortable industrial hearing protection with adjustable headband."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "EAR-001",
+          "stock_quantity": 30,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "420"
+            },
+            {
+              "currency": "USD",
+              "amount": "8.75"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Safety Ear Muffs",
+          "alt_text_ar": "واقيات أذن سلامة",
+          "sort_order": 1,
+          "asset": "products/safety-ear-muffs.jpg"
+        }
+      ],
+      "specifications": [
+        {
+          "sort_order": 1,
+          "translations": [
+            {
+              "locale": "ar",
+              "label": "بلد المنشأ",
+              "value": "Europe"
+            },
+            {
+              "locale": "en",
+              "label": "Country of origin",
+              "value": "Europe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_slug": "head-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Vented Ratchet Helmet",
+          "slug": "vented-ratchet-helmet",
+          "description": "Professional vented ratchet helmet for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-H01",
+          "stock_quantity": 31,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "620"
+            },
+            {
+              "currency": "USD",
+              "amount": "13"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Vented Ratchet Helmet",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/vented-ratchet-helmet.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "head-protection",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Welding Safety Helmet",
+          "slug": "welding-safety-helmet",
+          "description": "Professional welding safety helmet for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-H02",
+          "stock_quantity": 18,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "980"
+            },
+            {
+              "currency": "USD",
+              "amount": "20"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Welding Safety Helmet",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/welding-safety-helmet.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "head-protection",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Clear Safety Goggles",
+          "slug": "clear-safety-goggles",
+          "description": "Professional clear safety goggles for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-H03",
+          "stock_quantity": 85,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "145"
+            },
+            {
+              "currency": "USD",
+              "amount": "3"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Clear Safety Goggles",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/clear-safety-goggles.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "head-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Face Shield Kit",
+          "slug": "face-shield-kit",
+          "description": "Professional face shield kit for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-H04",
+          "stock_quantity": 44,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "390"
+            },
+            {
+              "currency": "USD",
+              "amount": "8"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Face Shield Kit",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/face-shield-kit.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "hand-protection",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Chemical Resistant Gloves",
+          "slug": "chemical-resistant-gloves",
+          "description": "Professional chemical resistant gloves for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-G01",
+          "stock_quantity": 60,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "260"
+            },
+            {
+              "currency": "USD",
+              "amount": "5.5"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Chemical Resistant Gloves",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/chemical-resistant-gloves.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "hand-protection",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Nitrile Work Gloves",
+          "slug": "nitrile-work-gloves",
+          "description": "Professional nitrile work gloves for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-G02",
+          "stock_quantity": 75,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "210"
+            },
+            {
+              "currency": "USD",
+              "amount": "4.5"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Nitrile Work Gloves",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/nitrile-work-gloves.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "hand-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Thermal Protective Gloves",
+          "slug": "thermal-protective-gloves",
+          "description": "Professional thermal protective gloves for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-G03",
+          "stock_quantity": 35,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "480"
+            },
+            {
+              "currency": "USD",
+              "amount": "10"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Thermal Protective Gloves",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/thermal-protective-gloves.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "hand-protection",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Leather Driver Gloves",
+          "slug": "leather-driver-gloves",
+          "description": "Professional leather driver gloves for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-G04",
+          "stock_quantity": 48,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "320"
+            },
+            {
+              "currency": "USD",
+              "amount": "6.7"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Leather Driver Gloves",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/leather-driver-gloves.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "foot-protection",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Composite Toe Work Boots",
+          "slug": "composite-toe-work-boots",
+          "description": "Professional composite toe work boots for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-B01",
+          "stock_quantity": 22,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "1450"
+            },
+            {
+              "currency": "USD",
+              "amount": "30"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Composite Toe Work Boots",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/composite-toe-work-boots.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "foot-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Anti-Slip Safety Shoes",
+          "slug": "anti-slip-safety-shoes",
+          "description": "Professional anti-slip safety shoes for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-B02",
+          "stock_quantity": 30,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "1180"
+            },
+            {
+              "currency": "USD",
+              "amount": "24.5"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Anti-Slip Safety Shoes",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/anti-slip-safety-shoes.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "foot-protection",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Electrical Hazard Boots",
+          "slug": "electrical-hazard-boots",
+          "description": "Professional electrical hazard boots for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-B03",
+          "stock_quantity": 14,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "1680"
+            },
+            {
+              "currency": "USD",
+              "amount": "35"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Electrical Hazard Boots",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/electrical-hazard-boots.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "foot-protection",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Waterproof Safety Boots",
+          "slug": "waterproof-safety-boots",
+          "description": "Professional waterproof safety boots for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-B04",
+          "stock_quantity": 26,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "1320"
+            },
+            {
+              "currency": "USD",
+              "amount": "27.5"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Waterproof Safety Boots",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/waterproof-safety-boots.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "workwear",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Orange Safety Coverall",
+          "slug": "orange-safety-coverall",
+          "description": "Professional orange safety coverall for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-W01",
+          "stock_quantity": 40,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "890"
+            },
+            {
+              "currency": "USD",
+              "amount": "18.5"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Orange Safety Coverall",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/orange-safety-coverall.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "workwear",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Hi-Vis Rain Jacket",
+          "slug": "hi-vis-rain-jacket",
+          "description": "Professional hi-vis rain jacket for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-W02",
+          "stock_quantity": 34,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "760"
+            },
+            {
+              "currency": "USD",
+              "amount": "16"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Hi-Vis Rain Jacket",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/hi-vis-rain-jacket.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "workwear",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Industrial Cotton Uniform",
+          "slug": "industrial-cotton-uniform",
+          "description": "Professional industrial cotton uniform for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-W03",
+          "stock_quantity": 55,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "640"
+            },
+            {
+              "currency": "USD",
+              "amount": "13.4"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Industrial Cotton Uniform",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/industrial-cotton-uniform.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "respiratory-protection",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Reusable Half-Face Respirator",
+          "slug": "reusable-half-face-respirator",
+          "description": "Professional reusable half-face respirator for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-R01",
+          "stock_quantity": 28,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "720"
+            },
+            {
+              "currency": "USD",
+              "amount": "15"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Reusable Half-Face Respirator",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/reusable-half-face-respirator.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "respiratory-protection",
+      "brand_slug": "apex",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Full Face Respirator",
+          "slug": "full-face-respirator",
+          "description": "Professional full face respirator for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-R02",
+          "stock_quantity": 12,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "1850"
+            },
+            {
+              "currency": "USD",
+              "amount": "38.5"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Full Face Respirator",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/full-face-respirator.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "hearing-fall-safety-equipment",
+      "brand_slug": "guardian",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "en",
+          "name": "Fall Arrest Full-Body Harness",
+          "slug": "fall-arrest-full-body-harness",
+          "description": "Professional fall arrest full-body harness for industrial, construction, and maintenance teams."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "DEMO-F01",
+          "stock_quantity": 16,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "2200"
+            },
+            {
+              "currency": "USD",
+              "amount": "46"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Fall Arrest Full-Body Harness",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/fall-arrest-full-body-harness.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "chemical-gloves",
+      "brand_slug": "aegis",
+      "country_of_origin": "Germany",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "قفازات بوتيل مقاومة للمواد الكيميائية",
+          "slug": "kfazat-botyl-mkaom-llmoad-alkymyayy",
+          "description": "قفازات بوتيل طويلة للتعامل مع المواد الكيميائية والمذيبات."
+        },
+        {
+          "locale": "en",
+          "name": "Butyl Chemical Gloves",
+          "slug": "butyl-chemical-gloves",
+          "description": "Extended-cuff butyl gloves for handling aggressive chemicals and solvents."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "BUTYL-CHEM-001",
+          "stock_quantity": 24,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "340"
+            },
+            {
+              "currency": "USD",
+              "amount": "7.1"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Butyl chemical-resistant safety gloves",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/butyl-chemical-gloves.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "chemical-gloves",
+      "brand_slug": "aegis",
+      "country_of_origin": "Egypt",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "قفازات PVC طويلة مقاومة للمواد الكيميائية",
+          "slug": "kfazat-pvc-toyl-mkaom-llmoad-alkymyayy",
+          "description": "قفازات طويلة قابلة لإعادة الاستخدام من PVC للتعامل مع المواد الكيميائية والأعمال الرطبة."
+        },
+        {
+          "locale": "en",
+          "name": "PVC Chemical Gauntlets",
+          "slug": "pvc-chemical-gauntlets",
+          "description": "Reusable PVC gauntlets for wet chemical handling and washdown work."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "PVC-GAUNTLET-001",
+          "stock_quantity": 35,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "260"
+            },
+            {
+              "currency": "USD",
+              "amount": "5.4"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "PVC chemical-resistant safety gauntlets",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/pvc-chemical-gauntlets.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "respirator-filters",
+      "brand_slug": "aegis",
+      "country_of_origin": "United States",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "خرطوشة فلتر جسيمات P100",
+          "slug": "khrtosh-fltr-gsymat-p100",
+          "description": "خرطوشة فلتر جسيمات P100 متوافقة مع أجهزة التنفس نصف الوجه."
+        },
+        {
+          "locale": "en",
+          "name": "P100 Particulate Filter Cartridge",
+          "slug": "p100-particulate-filter-cartridge",
+          "description": "P100 particulate filter cartridge for compatible half-face respirators."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "P100-FILTER-001",
+          "stock_quantity": 40,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "475"
+            },
+            {
+              "currency": "USD",
+              "amount": "9.85"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Half-face respirator with P100 filter cartridges",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/p100-particulate-filter-cartridge.jpg"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "category_slug": "respirator-filters",
+      "brand_slug": "aegis",
+      "country_of_origin": "United States",
+      "is_active": true,
+      "translations": [
+        {
+          "locale": "ar",
+          "name": "خرطوشة فلتر للأبخرة العضوية",
+          "slug": "khrtosh-fltr-llabkhr-alaadoy",
+          "description": "خرطوشة بديلة للأبخرة العضوية لأجهزة التنفس القابلة لإعادة الاستخدام."
+        },
+        {
+          "locale": "en",
+          "name": "Organic Vapor Filter Cartridge",
+          "slug": "organic-vapor-filter-cartridge",
+          "description": "Organic vapor replacement cartridge for compatible reusable respirators."
+        }
+      ],
+      "variants": [
+        {
+          "sku": "OV-FILTER-001",
+          "stock_quantity": 35,
+          "is_active": true,
+          "prices": [
+            {
+              "currency": "EGP",
+              "amount": "520"
+            },
+            {
+              "currency": "USD",
+              "amount": "10.75"
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "alt_text_en": "Respirator with organic vapor filter cartridges",
+          "alt_text_ar": null,
+          "sort_order": 1,
+          "asset": "products/organic-vapor-filter-cartridge.jpg"
+        }
+      ],
+      "specifications": []
+    }
+  ]
+}

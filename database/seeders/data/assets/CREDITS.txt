@@ -1,0 +1,37 @@
+Catalog demo image credits
+=========================
+
+Images were downloaded for the local demo catalog and uploaded through the
+Safety Gold admin image API. Wikimedia Commons images were resized to 1280px
+wide before upload.
+
+ppe-cleaning.jpg
+  "High-Pressure-Cleaning-with-Personal-Protective-Equipment-03.jpg"
+  Photo by CEphoto, Uwe Aranas; CC BY-SA 3.0.
+  https://commons.wikimedia.org/wiki/File:High-Pressure-Cleaning-with-Personal-Protective-Equipment-03.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+hand-protection.jpg
+  "Chemikalienschutzhandschuhe.JPG" by Work-psa; CC BY-SA 3.0.
+  https://commons.wikimedia.org/wiki/File:Chemikalienschutzhandschuhe.JPG
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+foot-protection.jpg
+  "Blundstone safety workboots mod. 302.JPG" by 406mrz; CC BY-SA 3.0.
+  https://commons.wikimedia.org/wiki/File:Blundstone_safety_workboots_mod._302.JPG
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+workwear.jpg
+  "High-visibility vest.jpg" by דולב; CC BY-SA 4.0.
+  https://commons.wikimedia.org/wiki/File:High-visibility_vest.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+respiratory-protection.jpg
+  "P100 ovm respirator.jpg" by Jcallah; CC BY-SA 4.0.
+  https://commons.wikimedia.org/wiki/File:P100_ovm_respirator.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+site-safety.jpg
+  Pexels photo 159306; Pexels License.
+  https://www.pexels.com/photo/construction-site-build-construction-work-159306/
+  https://www.pexels.com/license/

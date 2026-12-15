@@ -7,7 +7,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('category index returns active localized root categories and nested children', function (): void {
-    $root = Category::factory()->create(['sort_order' => 2]);
+    $root = Category::factory()->create([
+        'image_path' => 'categories/head.jpg',
+        'sort_order' => 2,
+    ]);
     $child = Category::factory()->for($root, 'parent')->create(['sort_order' => 1]);
     $grandchild = Category::factory()->for($child, 'parent')->create(['sort_order' => 0]);
     Category::factory()->create(['is_active' => false]);
@@ -38,6 +41,7 @@ test('category index returns active localized root categories and nested childre
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.name', 'Head Protection')
         ->assertJsonPath('data.0.slug', 'head-protection')
+        ->assertJsonPath('data.0.image_url', asset('storage/categories/head.jpg'))
         ->assertJsonPath('data.0.children.0.name', 'Helmets')
         ->assertJsonPath('data.0.children.0.children.0.name', 'Hard Hats');
 

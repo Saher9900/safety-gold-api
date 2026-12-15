@@ -4,11 +4,11 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\CategoryTranslation;
 use App\Models\Product;
-use App\Models\ProductImage;
 use App\Models\ProductFilterAttribute;
 use App\Models\ProductFilterAttributeTranslation;
 use App\Models\ProductFilterValue;
 use App\Models\ProductFilterValueTranslation;
+use App\Models\ProductImage;
 use App\Models\ProductSpecification;
 use App\Models\ProductSpecificationTranslation;
 use App\Models\ProductTranslation;
@@ -57,7 +57,7 @@ test('product index returns localized active products with pagination and filter
         ->assertJsonPath('data.0.name', 'Apex Safety Helmet')
         ->assertJsonPath('data.0.category.slug', 'head-protection')
         ->assertJsonPath('data.0.brand.slug', 'apex')
-        ->assertJsonPath('data.0.images.0.storage_path', 'products/helmet.webp')
+        ->assertJsonPath('data.0.images.0.storage_path', asset('storage/products/helmet.webp'))
         ->assertJsonStructure([
             'data',
             'links',
